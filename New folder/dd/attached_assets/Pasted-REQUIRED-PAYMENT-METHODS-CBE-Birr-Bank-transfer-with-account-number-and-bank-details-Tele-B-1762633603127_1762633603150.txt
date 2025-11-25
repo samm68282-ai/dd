@@ -1,0 +1,176 @@
+REQUIRED PAYMENT METHODS:
+
+CBE Birr - Bank transfer with account number and bank details
+
+Tele Birr - Mobile money with phone number and receiver name
+
+M-Pesa - Mobile money with PayBill number or phone number
+
+Crypto - USDT (TRC20/ERC20) as international fallback
+
+CORE REQUIREMENTS:
+
+DATABASE SCHEMA:
+
+Design SQLite tables to store payment methods with: method_type, account_details, display_name, instructions, is_active
+
+Link payment methods to subscriptions and track usage
+
+Secure storage of sensitive bank/phone numbers
+
+Support multiple admins with different payment options
+
+PAYMENT SELECTION MENU:
+
+Create inline keyboard with available payment methods
+
+Dynamic display showing only active payment methods
+
+Clear icons and labels for each method (🏦 CBE Birr, 📱 Tele Birr, 💜 M-Pesa, 🌐 Crypto)
+
+Back and cancel options in menu
+
+Show payment details when user selects a method
+
+ADMIN MANAGEMENT COMMANDS:
+
+/addpayment [type] [details] - Add new payment method
+
+/listpayments - Show all configured methods with status
+
+/editpayment [id] [new_details] - Modify existing method
+
+/togglepayment [id] - Activate/deactivate method
+
+/deletepayment [id] - Remove payment method permanently
+
+PAYMENT INSTRUCTIONS TEMPLATES:
+Create clear, ready-to-use instructions for each method:
+
+CBE Birr Template:
+
+text
+🏦 CBE Birr Payment / ከተለ ብር ክፍያ
+
+Account Name: [name]
+Account Number: [number] 
+Bank: Commercial Bank of Ethiopia / ኮመርሻል ባንክ ኢትዮጵያ
+Branch: [branch]
+
+📝 Instructions:
+1. Open CBE Birr app / ከተለ ብር አፕ ይክፈቱ
+2. Send to account number above / ወደ ላይ ያለው አካውንት ቁጥር ይላኩ
+3. Include your name as reference / ስምዎን እንደ ማጣቀሻ ያስገቡ
+4. Take screenshot and send here / ስክሪንሾት ያንሱ እና ይላኩ
+Tele Birr Template:
+
+text
+📱 Tele Birr Payment / ቴል ብር ክፍያ
+
+Receiver: [name]
+Phone: [number]
+
+📝 Instructions:
+1. Open Tele Birr app / ቴል ብር አፕ ይክፈቱ
+2. Send money to phone number / ወደ ስልክ ቁጥር ገንዘብ ይላኩ
+3. Confirm transaction / ግብይቱን ያረጋግጡ
+4. Send screenshot here / ስክሪንሾት ይላኩ
+M-Pesa Template:
+
+text
+💜 M-Pesa Payment
+
+PayBill: [number]
+Account: [account_name]
+
+📝 Instructions:
+1. Go to M-Pesa menu
+2. Select "Lipa Na M-Pesa"
+3. Enter PayBill number
+4. Enter account number
+5. Complete transaction
+6. Send screenshot here
+Crypto Template:
+
+text
+🌐 USDT Payment
+
+Network: TRC20 (Recommended)
+Wallet: [wallet_address]
+
+📝 Instructions:
+1. Send USDT via TRC20 network
+2. Use exact amount: [amount]
+3. Include TXID in message
+4. Wait for confirmation (2-3 minutes)
+USER FLOW IMPLEMENTATION:
+
+User selects subscription plan
+
+Bot shows payment method selection menu
+
+User chooses preferred method → bot displays specific instructions
+
+User makes payment and sends screenshot
+
+Bot forwards to admin with: user info, payment method, amount, timestamp
+
+Admin approves/rejects with inline buttons
+
+On approval: bot generates one-time invite link
+
+VERIFICATION WORKFLOW:
+
+Handle payment proofs (photos, documents)
+
+Admin notifications with context
+
+Approve/Reject/Request-More-Info buttons
+
+Audit logging for all payment actions
+
+Rate limiting to prevent spam
+
+TECHNICAL SPECIFICS:
+
+Use python-telegram-bot v20+
+
+SQLite database with proper indexing
+
+Input validation and error handling
+
+Secure storage of sensitive data
+
+Background jobs for cleanup
+
+BILINGUAL SUPPORT:
+
+Primary: English
+
+Key Amharic phrases for important instructions
+
+Cultural context appropriate messaging
+
+Simple Amharic translations for payment steps
+
+Provide complete Python implementation with:
+
+Database models and schemas
+
+Payment selection handlers
+
+Admin command handlers
+
+Instruction templates
+
+Verification workflow
+
+Error handling and security measures
+
+EXAMPLE ADMIN COMMANDS:
+
+text
+/addpayment cbe_birr "Bank: CBE, Account: 1000123456, Name: John Doe, Branch: Addis Ababa"
+/addpayment tele_birr "Phone: +251911223344, Name: John Doe"
+/addpayment m_pesa "PayBill: 123456, Account: SUBSCRIPTION"
+/addpayment crypto "USDT TRC20: TAbc123..., USDT ERC20: 0xabc123..."
